@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: opc-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-opc_monitoring}
+      POSTGRES_USER: ${DB_USER:-opc_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change_me}
+    ports:
+       - "5433:5432"
+    volumes:
+      - opc_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-opc_user} -d ${DB_NAME:-opc_monitoring}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  opc_postgres_data:

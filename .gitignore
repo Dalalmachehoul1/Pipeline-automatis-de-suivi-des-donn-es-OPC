@@ -1,0 +1,27 @@
+@'
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+
+# Logs
+logs/*
+!logs/.gitkeep
+*.log
+
+# Generated input data
+data/raw/**/*.xlsx
+data/processed/*
+data/archive/*
+
+# Generated reports
+reports/excel/*
+!reports/excel/.gitkeep
+
+# Temporary Excel files
+~$*.xlsx
+'@ | Set-Content .\.gitignore -Encoding UTF8
